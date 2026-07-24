@@ -39283,6 +39283,33 @@ async fn test_newline_ordered_list_continuation(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
+async fn test_newline_should_not_autoincrement_ordered_list(cx: &mut TestAppContext) {
+    init_test(cx, |settings| {
+        settings.defaults.tab_size = Some(2.try_into().unwrap());
+        settings
+            .languages
+            .0
+            .entry("Markdown".into())
+            .or_default()
+            .auto_increment_list_on_newline = Some(false);
+    });
+
+    let markdown_language = languages::language("markdown", tree_sitter_md::LANGUAGE.into());
+    let mut cx = EditorTestContext::new(cx).await;
+    cx.update_buffer(|buffer, cx| buffer.set_language(Some(markdown_language), cx));
+
+    cx.set_state(indoc! {"
+        1. first itemˇ
+    "});
+    cx.update_editor(|e, window, cx| e.newline(&Newline, window, cx));
+    cx.wait_for_autoindent_applied().await;
+    cx.assert_editor_state(indoc! {"
+        1. first item
+        1. ˇ
+    "});
+}
+
+#[gpui::test]
 async fn test_newline_should_not_autoindent_ordered_list(cx: &mut TestAppContext) {
     init_test(cx, |settings| {
         settings.defaults.tab_size = Some(2.try_into().unwrap());
