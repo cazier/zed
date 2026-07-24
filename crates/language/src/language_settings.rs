@@ -129,6 +129,8 @@ pub struct LanguageSettings {
     pub extend_comment_on_newline: bool,
     /// Whether to continue markdown lists when pressing enter.
     pub extend_list_on_newline: bool,
+    /// Whether to increment markdown numbered ordered lists when pressing enter.
+    pub auto_increment_list_on_newline: bool,
     /// Whether to indent list items when pressing tab after a list marker.
     pub indent_list_on_tab: bool,
     /// Inlay hint related settings.
@@ -769,6 +771,7 @@ impl settings::Settings for AllLanguageSettings {
                 },
                 extend_comment_on_newline: settings.extend_comment_on_newline.unwrap(),
                 extend_list_on_newline: settings.extend_list_on_newline.unwrap(),
+                auto_increment_list_on_newline: settings.auto_increment_list_on_newline.unwrap(),
                 indent_list_on_tab: settings.indent_list_on_tab.unwrap(),
                 inlay_hints: InlayHintSettings {
                     enabled: inlay_hints.enabled.unwrap(),

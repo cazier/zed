@@ -45,7 +45,7 @@ Configure formatting in Settings ({#kb zed::OpenSettings}) under Languages > Mar
 Zed automatically continues lists when you press Enter at the end of a list item. Supported list types:
 
 - Unordered lists (`-`, `*`, or `+` markers)
-- Ordered lists (numbers are auto-incremented)
+- Ordered lists (numbers are auto-incremented by default)
 - Task lists (`- [ ]` and `- [x]`)
 
 Pressing Enter on an empty list item removes the marker and exits the list.
@@ -56,6 +56,20 @@ To disable this behavior, configure in Settings ({#kb zed::OpenSettings}) under 
   "languages": {
     "Markdown": {
       "extend_list_on_newline": false
+    }
+  },
+```
+
+### Automatically Increment Numbered Lists
+
+Zed automatically increments numbered ordered lists when you press Enter at the end of a list item.
+
+To disable this behavior, configure in Settings ({#kb zed::OpenSettings}) under Languages > Markdown, or add to your settings file:
+
+```json [settings]
+  "languages": {
+    "Markdown": {
+      "auto_increment_list_on_newline": false
     }
   },
 ```

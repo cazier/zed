@@ -602,6 +602,10 @@ pub struct LanguageSettingsContent {
     ///
     /// Default: true
     pub extend_list_on_newline: Option<bool>,
+    /// Whether to increment markdown numbered ordered lists when pressing enter.
+    ///
+    /// Default: true
+    pub auto_increment_list_on_newline: Option<bool>,
     /// Whether to indent list items when pressing tab after a list marker.
     ///
     /// Default: true
