@@ -634,6 +634,9 @@ impl Editor {
                                     &buffer,
                                     language,
                                     &mut newline_config,
+                                    multi_buffer
+                                        .language_settings(cx)
+                                        .auto_increment_list_on_newline,
                                 );
                             }) {
                                 delimiter = Some(list_delimiter);
@@ -2624,6 +2627,7 @@ fn list_delimiter_for_newline(
     buffer: &MultiBufferSnapshot,
     language: &LanguageScope,
     newline_config: &mut NewlineConfig,
+    increment: bool,
 ) -> Option<Arc<str>> {
     let (snapshot, range) = buffer.buffer_line_for_row(MultiBufferRow(start_point.row))?;
 
@@ -2715,9 +2719,10 @@ fn list_delimiter_for_newline(
 
             if has_content_after_marker && cursor_is_after_prefix {
                 let number: u32 = captures.get(1)?.as_str().parse().ok()?;
+                let addition: u32 = if increment { 1 } else { 0 };
                 let continuation = ordered_config
                     .format
-                    .replace("{1}", &(number + 1).to_string());
+                    .replace("{1}", &(number + addition).to_string());
                 return Some(continuation.into());
             }
 
